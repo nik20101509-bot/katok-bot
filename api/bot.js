@@ -78,7 +78,7 @@ async function handle(m) {
   }
   if (cmd === "promo") {
     if (!p[0] || !p[1]) return bad("/promo 1+1 | Название | Описание");
-    await edit(c => c.promos.unshift({ big: p[0], t: p[1], x: p[2] || "" }), "promo"); return ok();
+    await edit(c => c.promos.unshift({ big: p[0], t: p[1], x: p[2] || "", d: today() }), "promo"); return ok();
   }
   if (cmd === "review") {
     const s = Number(p[1]); if (!p[0] || !(s >= 1 && s <= 5) || !p[2]) return bad("/review Имя | 5 | Текст отзыва");
@@ -109,4 +109,3 @@ module.exports = async (req, res) => {
   try { if (m) await handle(m); } catch (e) { try { await say(m.chat.id, "Ошибка: " + e.message); } catch (_) {} }
   res.status(200).send("ok");
 };
-
